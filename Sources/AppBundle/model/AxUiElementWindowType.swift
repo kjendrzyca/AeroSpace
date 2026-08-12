@@ -103,10 +103,14 @@ extension AxUiElementMock {
         _ id: KnownBundleId?,
         _ activationPolicy: NSApplication.ActivationPolicy,
         _ windowLevel: MacOsWindowLevel?,
+        rawBundleId: String? = nil,
     ) -> Bool {
         if windowLevel != .normalWindow &&
             // Slowly roll out windowLevel for applications for which we have the appropriate dumps
-            (id == .slack || id == .chrome || id?.isFirefox == true || id == .braveBrowser || id == .screenstudio || id == .cleanshotx || id == .iterm2 || id == .outlook || id == .codex || id == .wisprFlow)
+            (id == .slack || id == .chrome || id?.isFirefox == true || id == .braveBrowser || id == .screenstudio || id == .cleanshotx || id == .iterm2 || id == .outlook || id == .codex || id == .wisprFlow ||
+                // Fork extension: user-declared apps whose non-normal-level windows
+                // should be ignored ('ignore-non-normal-window-level-app-ids' config key)
+                rawBundleId.map { ignoreNonNormalWindowLevelAppIdsSnapshot.contains($0) } == true)
         {
             return false
         }
@@ -204,9 +208,10 @@ extension AxUiElementMock {
         _ id: KnownBundleId?,
         _ activationPolicy: NSApplication.ActivationPolicy,
         _ windowLevel: MacOsWindowLevel?,
+        rawBundleId: String? = nil,
     ) -> AxUiElementWindowType {
         .new(
-            isWindow: isWindowHeuristic(axApp: axApp, id, activationPolicy, windowLevel),
+            isWindow: isWindowHeuristic(axApp: axApp, id, activationPolicy, windowLevel, rawBundleId: rawBundleId),
             isDialog: { isDialogHeuristic(id, windowLevel) },
         )
     }

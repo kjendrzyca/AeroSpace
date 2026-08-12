@@ -31,6 +31,10 @@ var defaultConfigUrl: URL {
 }()
 @MainActor var config: Config = defaultConfig // todo move to Ctx?
 @MainActor var configUrl: URL = defaultConfigUrl
+// Snapshot of config.ignoreNonNormalWindowLevelAppIds readable from AX app
+// threads (the window heuristics run off the main actor). Updated on config
+// reload together with the config global.
+nonisolated(unsafe) var ignoreNonNormalWindowLevelAppIdsSnapshot: [String] = []
 
 struct Config: ConvenienceMutable {
     var configVersion: ConfigVersion = ._1
@@ -48,6 +52,7 @@ struct Config: ConvenienceMutable {
     var enableNormalizationOppositeOrientationForNestedContainers: Bool = true
     var persistentWorkspaces: OrderedSet<String> = []
     var execOnWorkspaceChange: [String] = [] // todo deprecate
+    var ignoreNonNormalWindowLevelAppIds: [String] = []
     var keyMapping = KeyMapping()
     var execConfig: ExecConfig = ExecConfig()
     var focusFollowsMouse: FocusFollowsMouse = FocusFollowsMouse()
