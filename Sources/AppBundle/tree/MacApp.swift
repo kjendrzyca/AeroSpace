@@ -194,15 +194,39 @@ final class MacApp: AbstractApp {
         }
     }
 
-    func isWindowHeuristic(_ windowId: UInt32, _ windowLevel: MacOsWindowLevel?, _ cm: CancellationMode) async throws -> Bool {
-        return try await withWindow(windowId, cm) { [nsApp, axApp, appId] window, job in
-            window.isWindowHeuristic(axApp: axApp.threadGuarded, appId, nsApp.activationPolicy, windowLevel, rawBundleId: nsApp.bundleIdentifier)
+    func isWindowHeuristic(
+        _ windowId: UInt32,
+        _ windowLevel: MacOsWindowLevel?,
+        _ ignoreNonNormalWindowLevelAppIds: [String],
+        _ cm: CancellationMode,
+    ) async throws -> Bool {
+        return try await withWindow(windowId, cm) { [nsApp, axApp, appId, ignoreNonNormalWindowLevelAppIds] window, job in
+            window.isWindowHeuristic(
+                axApp: axApp.threadGuarded,
+                appId,
+                nsApp.activationPolicy,
+                windowLevel,
+                rawBundleId: nsApp.bundleIdentifier,
+                ignoreNonNormalWindowLevelAppIds: ignoreNonNormalWindowLevelAppIds,
+            )
         } == true
     }
 
-    func getAxUiElementWindowType(_ windowId: UInt32, _ windowLevel: MacOsWindowLevel?, _ cm: CancellationMode) async throws -> AxUiElementWindowType {
-        return try await withWindow(windowId, cm) { [nsApp, axApp, appId] window, job in
-            window.getWindowType(axApp: axApp.threadGuarded, appId, nsApp.activationPolicy, windowLevel, rawBundleId: nsApp.bundleIdentifier)
+    func getAxUiElementWindowType(
+        _ windowId: UInt32,
+        _ windowLevel: MacOsWindowLevel?,
+        _ ignoreNonNormalWindowLevelAppIds: [String],
+        _ cm: CancellationMode,
+    ) async throws -> AxUiElementWindowType {
+        return try await withWindow(windowId, cm) { [nsApp, axApp, appId, ignoreNonNormalWindowLevelAppIds] window, job in
+            window.getWindowType(
+                axApp: axApp.threadGuarded,
+                appId,
+                nsApp.activationPolicy,
+                windowLevel,
+                rawBundleId: nsApp.bundleIdentifier,
+                ignoreNonNormalWindowLevelAppIds: ignoreNonNormalWindowLevelAppIds,
+            )
         } ?? .window
     }
 

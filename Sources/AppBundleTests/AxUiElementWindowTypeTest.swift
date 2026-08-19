@@ -6,6 +6,33 @@ final class AxWindowKindTest: XCTestCase {
     func test() throws {
         try checkAxDumpsRecursive(projectRoot.appending(path: "./axDumps"))
     }
+
+    func testConfiguredBundleIdIgnoresNonNormalWindowLevelWindow() {
+        let axWindow: [String: Json] = [Ax.subroleAttr.key: .string(kAXStandardWindowSubrole)]
+        let bundleId = "io.krzysztof.scratchpad"
+
+        assertEquals(
+            axWindow.isWindowHeuristic(
+                axApp: axWindow,
+                nil,
+                .regular,
+                .alwaysOnTopWindow,
+                rawBundleId: bundleId,
+            ),
+            true,
+        )
+        assertEquals(
+            axWindow.isWindowHeuristic(
+                axApp: axWindow,
+                nil,
+                .regular,
+                .alwaysOnTopWindow,
+                rawBundleId: bundleId,
+                ignoreNonNormalWindowLevelAppIds: [bundleId],
+            ),
+            false,
+        )
+    }
 }
 
 func checkAxDumpsRecursive(_ dir: URL) throws {

@@ -52,7 +52,6 @@ struct ReloadConfigResult {
         TrayMenuModel.shared.lastReloadConfigContainedWarnings = containsWarnings
         resetHotKeys()
         config = parseResult.config
-        ignoreNonNormalWindowLevelAppIdsSnapshot = config.ignoreNonNormalWindowLevelAppIds
         configUrl = result.configUrl
         await activateMode_nonCancellable(activeMode)
         syncStartAtLogin()
